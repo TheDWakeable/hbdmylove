@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For you , my baby 💖</title>
+
+    <!-- 1. เปลี่ยนไอคอนบนแท็บ (Favicon) จากรูปโลกเป็นรูปหัวใจสีชมพู -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ff477e'><path d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/></svg>">
+
+    <!-- 2. กำหนดสีแถบสถานะ/แถบเบราว์เซอร์ให้เป็นสีชมพู -->
+    <meta name="theme-color" content="#ff6b8b">
+
+    <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+    
+</head>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday My Love 💖</title>
+    <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #ff6b8b;
+            --secondary-color: #ffb6c1;
+            --bg-gradient: linear-gradient(180deg, #ffc0cb 0%, #ffe6ea 50%, #ffffff 100%);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Mali', cursive, sans-serif;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+
+        /* ---------------- Background Rain ---------------- */
+        #rain-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .drop-item {
+            position: absolute;
+            top: -50px;
+            animation: fall linear infinite;
+        }
+
+        .drop-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-50px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(105vh) rotate(360deg); opacity: 0.3; }
+        }
+
+        /* ---------------- Floating Idle Animation ---------------- */
+        @keyframes floatAnim {
+            0%, 100% { transform: translateY(0px); opacity: 1; }
+            50% { transform: translateY(-12px); opacity: 1; }
+        }
+
+        .floating-idle {
+            animation: floatAnim 3s ease-in-out infinite !important;
+        }
+
+        /* ---------------- Fireworks Canvas ---------------- */
+        #fireworksCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 99;
+        }
+
+        /* ---------------- Flash & Blur Overlays ---------------- */
+        #flash-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: white;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 999;
+            transition: opacity 1.5s ease-out;
+        }
+
+        .blur-bg {
+            filter: blur(5px);
+            transition: filter 0.8s ease;
+        }
+
+        /* ---------------- Main Content Container ---------------- */
+        .main-container {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            width: 100%;
+            padding: 20px;
+        }
+
+        /* ---------------- Phase 1: Calendar ---------------- */
+        .calendar-card {
+            width: 280px;
+            height: 320px;
+            background: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(255, 107, 139, 0.3);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            cursor: pointer;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.4s ease;
+            user-select: none;
+            animation: calendarEntrance 1.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        @keyframes calendarEntrance {
+            0% {
+                opacity: 0;
+                transform: translateY(120px) scale(0.4) rotate(-15deg);
+                filter: blur(10px);
+            }
+            60% {
+                opacity: 1;
+                filter: blur(0);
+                transform: translateY(-20px) scale(1.06) rotate(3deg);
+            }
+            80% {
+                transform: translateY(8px) scale(0.97) rotate(-1deg);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1) rotate(0deg);
+            }
+        }
+
+        .calendar-card:hover {
+            transform: scale(1.04) translateY(-5px);
+        }
+
+        .calendar-header {
+            background: var(--primary-color);
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .calendar-body {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: #fff0f3;
+        }
+
+        .calendar-day {
+            font-size: 5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            line-height: 1;
+        }
+
+        .calendar-month {
+            font-size: 1.2rem;
+            color: #888;
+            margin-top: 10px;
+        }
+
+        .peel-off {
+            animation: smoothPeel 1.2s forwards cubic-bezier(0.25, 0.8, 0.25, 1) !important;
+            pointer-events: none;
+        }
+
+        @keyframes smoothPeel {
+            0% {
+                transform: rotateY(0deg) rotateZ(0deg) translateY(0);
+                opacity: 1;
+                filter: drop-shadow(0px 10px 10px rgba(0,0,0,0.15));
+            }
+            40% {
+                transform: rotateY(-40deg) rotateZ(-10deg) translateY(-40px) scale(0.98);
+                opacity: 0.9;
+            }
+            100% {
+                transform: rotateY(-110deg) rotateZ(-25deg) translateY(-180px) scale(0.85);
+                opacity: 0;
+            }
+        }
+
+        /* ---------------- Phase 2: Gift Box ---------------- */
+        .gift-container {
+            display: none;
+            position: relative;
+            width: 260px;
+            height: 250px;
+            cursor: pointer;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            user-select: none;
+            opacity: 0;
+        }
+
+        .gift-container.show {
+            display: flex;
+            opacity: 1;
+            animation: giftEntrance 1s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        @keyframes giftEntrance {
+            0% {
+                opacity: 0;
+                transform: scale(0.3) translateY(60px);
+            }
+            60% {
+                opacity: 1;
+                transform: scale(1.08) translateY(-10px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .gift-lid {
+            width: 300px;
+            height: 115px;
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 3;
+            transition: all 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .gift-lid img, .gift-body img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .gift-body {
+            width: 230px;
+            height: 160px;
+            position: absolute;
+            bottom: 30px;
+            z-index: 1;
+        }
+
+        .default-gift-box {
+            background: #ff477e;
+            border-radius: 10px;
+            border: 4px solid #fff;
+            box-shadow: 0 10px 20px rgba(255, 71, 126, 0.3);
+        }
+        .default-gift-lid {
+            background: #ff7096;
+            border-radius: 8px;
+            border: 4px solid #fff;
+            box-shadow: 0 5px 15px rgba(255, 112, 150, 0.4);
+        }
+
+        .paper-peek {
+            position: absolute;
+            top: 50px;
+            width: 200px;
+            height: 48px;
+            background: #fff;
+            border: 2px dashed #ff6b8b;
+            border-radius: 10px;
+            z-index: 10;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 0.95rem;
+            color: #ff6b8b;
+            font-weight: bold;
+            box-shadow: 0 6px 16px rgba(255, 107, 139, 0.3);
+            opacity: 0;
+            transform: translateY(15px) scale(0.8);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            pointer-events: none;
+        }
+
+        .gift-subtitle {
+            position: absolute;
+            bottom: -10px;
+            font-size: 1.2rem;
+            color: #ff477e;
+            font-weight: 700;
+            white-space: nowrap;
+            text-shadow: 0 2px 4px rgba(255, 107, 139, 0.2);
+        }
+
+        /* กดครั้งที่ 1: แง้มฝาขยับขึ้นเล็กน้อย */
+        .gift-container.peeked .gift-lid {
+            transform: translateX(-50%) translateY(-45px) rotate(-8deg);
+        }
+
+        .gift-container.peeked .paper-peek {
+            opacity: 1;
+            transform: translateY(-95px) scale(1.05);
+            animation: pulse-paper 1.6s infinite alternate ease-in-out;
+        }
+
+        @keyframes pulse-paper {
+            0% { transform: translateY(-95px) scale(1.05); }
+            100% { transform: translateY(-103px) scale(1.08); }
+        }
+
+        /* กดครั้งที่ 2: ฝากล่องเปิดลอยขึ้นไปข้างบน */
+        .gift-container.opened .gift-lid {
+            transform: translateX(-50%) translateY(-220px) rotate(-12deg) scale(0.9);
+            opacity: 0;
+        }
+
+        .gift-container.opened .paper-peek {
+            opacity: 0;
+            transform: translateY(-130px) scale(1.1);
+        }
+
+        /* ---------------- Phase 3: Floating Heart/Flower Items ---------------- */
+        .floating-pop-item {
+            position: absolute;
+            width: 45px;
+            height: 45px;
+            pointer-events: none;
+            z-index: 15;
+            animation: popFade 3s ease-out forwards;
+        }
+
+        .floating-pop-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        @keyframes popFade {
+            0% { transform: scale(0) translate(0, 0); opacity: 0; }
+            30% { opacity: 1; transform: scale(1.2) translate(var(--tx), var(--ty)); }
+            100% { opacity: 0; transform: scale(0.8) translate(calc(var(--tx) * 1.5), calc(var(--ty) - 50px)); }
+        }
+
+        /* ---------------- Phase 4: Camera ---------------- */
+        .camera-container {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            margin-top: 20px;
+            animation: bounce 1.5s infinite;
+        }
+
+        .camera-icon {
+            font-size: 4rem;
+          
+            padding: 20px;
+            border-radius: 50%;
+            
+            transition: transform 0.2s;
+        }
+
+        .camera-container:hover .camera-icon {
+            transform: scale(1.1);
+        }
+
+        .camera-text {
+            margin-top: 10px;
+            color: #ff477e;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* ---------------- Phase 5: Polaroid Gallery (Grid Layout) ---------------- */
+        .gallery-container {
+            display: none;
+            grid-template-columns: repeat(3, 200px);
+            gap: 20px;
+            justify-content: center;
+            max-width: 1000px;
+            margin: 30px auto;
+        }
+
+        .gallery-container.active {
+            display: grid;
+        }
+
+       @media (max-width: 680px) {
+    /* ---------------- Polaroid Gallery Mobile ---------------- */
+    .gallery-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+        padding: 0 10px;
+    }
+
+    .polaroid img {
+        height: 130px;
+    }
+
+    .polaroid-caption {
+        font-size: 0.8rem;
+    }
+
+    /* ---------------- Love Letter Mobile Fix ---------------- */
+    .letter-container {
+        width: 95%;          /* ขยายความกว้างกล่องให้เกือบเต็มหน้าจอ */
+        padding: 20px 16px;  /* ลด Padding ด้านข้างจาก 30px เหลือ 16px เพิ่มพื้นที่ให้ข้อความ */
+        margin: 25px auto 40px auto;
+    }
+
+    .letter-title {
+        font-size: 1.35rem;  /* ลดขนาดหัวข้อไม่ให้ดันบรรทัด */
+        margin-bottom: 12px;
+    }
+
+    .letter-content {
+        font-size: 0.95rem;  /* ปรับขนาดข้อความให้พอดีกับจอเล็ก */
+        line-height: 1.65;   /* กระชับระยะห่างระหว่างบรรทัด */
+        text-align: left;    /* ปรับเป็นชิดซ้าย ช่วยให้ข้อความเรียงตัวเป็นธรรมชาติ ไม่ยืดเป็นแท่งยาว */
+    }
+}
+
+        .polaroid {
+            background: white;
+            padding: 12px 12px 25px 12px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+            border-radius: 4px;
+            width: 100%;
+            opacity: 0;
+            transform: translateY(30px) rotate(calc(var(--r) * 1deg));
+            transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .polaroid.wide {
+            grid-column: span 2;
+        }
+
+        .polaroid.show {
+            opacity: 1;
+            transform: translateY(0) rotate(calc(var(--r) * 1deg));
+        }
+
+        .polaroid img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 2px;
+        }
+
+        .polaroid-caption {
+            text-align: center;
+            margin-top: 10px;
+            font-size: 0.9rem;
+            color: #555;
+            font-weight: bold;
+        }
+
+        /* ---------------- Phase 6: Love Letter ---------------- */
+        .letter-container {
+            display: none;
+            width: 90%;
+            max-width: 600px;
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(255, 107, 139, 0.25);
+            margin: 40px auto 60px auto;
+            border: 2px solid #ffe6ea;
+            animation: fadeIn 1.5s ease-in forwards;
+        }
+
+        .letter-title {
+            color: #ff477e;
+            text-align: center;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+
+        .letter-content {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #444;
+            word-break: break-word;
+            text-align: center;
+            min-height: 120px;
+            white-space: pre-wrap;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Audio Element -->
+    <audio id="bg-music" loop></audio>
+
+    <!-- Canvas & Overlays -->
+    <div id="rain-container"></div>
+    <canvas id="fireworksCanvas"></canvas>
+    <div id="flash-overlay"></div>
+
+    <div class="main-container" id="main-content">
+        <!-- Calendar Section -->
+        <div class="calendar-card" id="calendar">
+            <div class="calendar-header">AUGUST</div>
+            <div class="calendar-body">
+                <div class="calendar-day" id="cal-day">18</div>
+                <div class="calendar-month">2026</div>
+            </div>
+        </div>
+
+        <!-- Gift Box Section -->
+        <div class="gift-container" id="gift-box">
+            <div class="gift-lid" id="gift-lid-el"></div>
+            <div class="paper-peek" id="paper-peek">💖🎂</div>
+            <div class="gift-body" id="gift-body-el"></div>
+            <div class="gift-subtitle">For you , my baby 💖</div>
+        </div>
+
+        <!-- Camera Section -->
+        <!-- Camera Section -->
+<div class="camera-container" id="camera-btn">
+    <div class="camera-icon">
+        <img src="camera.png" alt="Camera" style="width: 100%; height: 100%; object-fit: contain;">
+    </div>
+    <div class="camera-text">กดถ่ายรูปให้เค้าหน่อย ✨</div>
+</div>
+
+        <!-- Polaroid Gallery -->
+        <div class="gallery-container" id="gallery"></div>
+
+        <!-- Love Letter -->
+        <div class="letter-container" id="letter">
+            <div class="letter-title">💖 ถึงคนที่รักที่สุด 💌</div>
+            <div class="letter-content" id="letter-text"></div>
+        </div>
+    </div>
+
+    <script>
+        /* ===================================================
+            Configuration
+        =================================================== */
+        const CONFIG = {
+            musicUrl: 'pianoforpnick.mp3',
+
+            rainImages: [ null ],
+
+            giftBoxLidImage: 'box1.png',  
+            giftBoxBodyImage: 'box2.png', 
+
+            popHeartImage: null,  
+            popFlowerImage: null, 
+
+            polaroidPhotos: [
+                { url: 'pic1.jpg', caption: 'Forever 💕', isWide: false },
+                { url: 'pic2.jpg', caption: 'Brightness smile 🌸', isWide: false },
+                { url: 'pic3.jpg', caption: 'Special Day 🎂', isWide: false },
+                { url: 'pic4.jpg', caption: 'I love you 💖', isWide: false },
+                { url: 'pic5.jpg', caption: 'May everything change but i will stay ✨', isWide: true }
+            ],
+
+            letterText: `สุขสันต์วันเกิดนะคะที่รัก 🎂
+ขอบคุณที่เกิดมาให้เค้าได้รักนะ
+ปีนี้เค้าอยากขอให้เธอมีความสุขมาก ๆ ขอให้ทุกวันที่เธอตื่นขึ้นมา มีแต่เรื่องดี ๆ เข้ามาในชีวิต ขอให้สิ่งที่เธอตั้งใจทำประสบความสำเร็จ และขอให้เธอมีแรงก้าวผ่านวันที่เหนื่อย ๆ ไปได้ในทุกวัน และไม่ว่าจะตัดใจในเรื่องที่ยากลำบากยังไงเค้าอยู่ข้างเธอเสมอ…
+และสุดท้ายนี้ เค้าไม่รู้หรอกว่าเราจะได้อยู่ด้วยกันไปถึงวันเกิดปีที่เท่าไหร่ แต่เค้าหวังว่าในวันเกิดของเธอในปีต่อ ๆ ไป เค้าจะยังเป็นคนเดิมที่ได้อวยพรเธออยู่ตรงนี้นะ🤗😽`
+        };
+
+        // Preload Audio
+        const bgAudio = document.getElementById('bg-music');
+        if (CONFIG.musicUrl && bgAudio) {
+            bgAudio.src = CONFIG.musicUrl;
+            bgAudio.volume = 0.8;
+        }
+
+        /* ===================================================
+            1. Background Rain Effect
+        =================================================== */
+        function createRain() {
+            const container = document.getElementById('rain-container');
+            const itemCount = 25;
+
+            for (let i = 0; i < itemCount; i++) {
+                const drop = document.createElement('div');
+                drop.className = 'drop-item';
+                drop.style.left = Math.random() * 100 + 'vw';
+                drop.style.animationDuration = (Math.random() * 3 + 4) + 's';
+                drop.style.animationDelay = (Math.random() * 5) + 's';
+                
+                const size = Math.random() * 20 + 20;
+                drop.style.width = size + 'px';
+                drop.style.height = size + 'px';
+
+                const customImg = CONFIG.rainImages[Math.floor(Math.random() * CONFIG.rainImages.length)];
+                if (customImg) {
+                    const img = document.createElement('img');
+                    img.src = customImg;
+                    drop.appendChild(img);
+                } else {
+                    drop.innerHTML = '❤️';
+                    drop.style.fontSize = size + 'px';
+                }
+
+                container.appendChild(drop);
+            }
+        }
+        createRain();
+
+        /* ===================================================
+            2. Calendar Logic
+        =================================================== */
+        let currentDay = 18;
+        let isCalendarAnimating = false;
+        const calendarEl = document.getElementById('calendar');
+        const calDayEl = document.getElementById('cal-day');
+
+        setTimeout(() => {
+            calendarEl.classList.add('floating-idle');
+        }, 1300);
+
+        calendarEl.addEventListener('click', () => {
+            if (isCalendarAnimating) return;
+
+            if (currentDay < 21) {
+                isCalendarAnimating = true;
+                calendarEl.classList.remove('floating-idle');
+                calendarEl.classList.add('peel-off');
+
+                setTimeout(() => {
+                    currentDay++;
+                    calDayEl.textContent = currentDay;
+                    calendarEl.classList.remove('peel-off');
+                    isCalendarAnimating = false;
+
+                    if (currentDay === 21) {
+                        triggerCalendarCompletion();
+                    } else {
+                        calendarEl.classList.add('floating-idle');
+                    }
+                }, 1000);
+            }
+        });
+
+        function triggerCalendarCompletion() {
+            triggerFireworks();
+            setTimeout(() => {
+                calendarEl.style.display = 'none';
+                initGiftBox();
+            }, 1000);
+        }
+
+        /* ===================================================
+            3. Gift Box Phase
+        =================================================== */
+        let giftState = 0;
+        const giftContainer = document.getElementById('gift-box');
+        const giftLidEl = document.getElementById('gift-lid-el');
+        const giftBodyEl = document.getElementById('gift-body-el');
+
+        function initGiftBox() {
+            if (CONFIG.giftBoxLidImage) {
+                giftLidEl.innerHTML = `<img src="${CONFIG.giftBoxLidImage}" alt="Gift Lid">`;
+            } else {
+                giftLidEl.classList.add('default-gift-lid');
+            }
+
+            if (CONFIG.giftBoxBodyImage) {
+                giftBodyEl.innerHTML = `<img src="${CONFIG.giftBoxBodyImage}" alt="Gift Body">`;
+            } else {
+                giftBodyEl.classList.add('default-gift-box');
+            }
+
+            giftContainer.classList.add('show');
+            setTimeout(() => {
+                giftContainer.classList.add('floating-idle');
+            }, 1000);
+        }
+
+        giftContainer.addEventListener('click', () => {
+            if (giftState === 0) {
+                giftState = 1;
+                giftContainer.classList.remove('floating-idle');
+                giftContainer.classList.add('peeked');
+            } else if (giftState === 1) {
+                giftState = 2;
+                giftContainer.classList.remove('peeked');
+                giftContainer.classList.add('opened');
+
+                playBackgroundMusic();
+                openGiftAnimation();
+            }
+        });
+
+       function playBackgroundMusic() {
+    if (!CONFIG.musicUrl || !bgAudio) return;
+
+    bgAudio.play().then(() => {
+        console.log("Music is playing successfully!");
+    }).catch(err => {
+        console.error("Audio playback failed:", err);
+        alert("ไม่สามารถเล่นเพลงได้: ตรวจสอบว่าชื่อไฟล์ถูกต้อง หรือเปิดผ่าน Live Server แล้วหรือยัง");
+    });
+}
+
+        function openGiftAnimation() {
+            triggerFireworks();
+            document.body.classList.add('blur-bg');
+            giftContainer.style.pointerEvents = 'none';
+
+            spawnPoppingItems(() => {
+                document.body.classList.remove('blur-bg');
+                giftContainer.style.display = 'none';
+                showCamera();
+            });
+        }
+
+        /* ===================================================
+            4. Floating Hearts & Flowers Animation
+        =================================================== */
+        function spawnPoppingItems(callback) {
+            const count = 24;
+            const mainContainer = document.getElementById('main-content');
+
+            for (let i = 0; i < count; i++) {
+                const item = document.createElement('div');
+                item.className = 'floating-pop-item';
+                
+                const tx = (Math.random() - 0.5) * 350 + 'px';
+                const ty = (Math.random() - 0.5) * 350 + 'px';
+                item.style.setProperty('--tx', tx);
+                item.style.setProperty('--ty', ty);
+
+                const isHeart = Math.random() > 0.5;
+                const customImg = isHeart ? CONFIG.popHeartImage : CONFIG.popFlowerImage;
+
+                if (customImg) {
+                    item.innerHTML = `<img src="${customImg}">`;
+                } else {
+                    item.textContent = isHeart ? '💖' : '🌸';
+                    item.style.fontSize = '30px';
+                }
+
+                mainContainer.appendChild(item);
+
+                setTimeout(() => {
+                    item.remove();
+                }, 3000);
+            }
+
+            setTimeout(() => {
+                if(callback) callback();
+            }, 3000);
+        }
+
+        /* ===================================================
+            5. Camera & Flash Phase
+        =================================================== */
+        const cameraBtn = document.getElementById('camera-btn');
+        const flashOverlay = document.getElementById('flash-overlay');
+
+        function showCamera() {
+            cameraBtn.style.display = 'flex';
+        }
+
+        cameraBtn.addEventListener('click', () => {
+            flashOverlay.style.opacity = '1';
+            
+            setTimeout(() => {
+                flashOverlay.style.opacity = '0';
+                cameraBtn.style.display = 'none';
+                revealPolaroidsAndLetter();
+            }, 1200);
+        });
+
+        /* ===================================================
+            6. Polaroid & Letter Revealing
+        =================================================== */
+        function revealPolaroidsAndLetter() {
+            const gallery = document.getElementById('gallery');
+            gallery.classList.add('active');
+            gallery.innerHTML = '';
+
+            CONFIG.polaroidPhotos.forEach((photo, idx) => {
+                const card = document.createElement('div');
+                card.className = 'polaroid' + (photo.isWide ? ' wide' : '');
+                
+                const randomRotate = (Math.random() * 12 - 6).toFixed(1);
+                card.style.setProperty('--r', randomRotate);
+
+                card.innerHTML = `
+                    <img src="${photo.url}" alt="Memory">
+                    <div class="polaroid-caption">${photo.caption}</div>
+                `;
+
+                gallery.appendChild(card);
+
+                setTimeout(() => {
+                    card.classList.add('show');
+                }, idx * 400);
+            });
+
+            setTimeout(() => {
+                const letter = document.getElementById('letter');
+                const letterTextEl = document.getElementById('letter-text');
+                letter.style.display = 'block';
+                letter.scrollIntoView({ behavior: 'smooth' });
+                
+                typeWriterEffect(letterTextEl, CONFIG.letterText, 45);
+            }, CONFIG.polaroidPhotos.length * 400 + 500);
+        }
+
+        function typeWriterEffect(element, text, speed) {
+            element.textContent = "";
+            let i = 0;
+            function type() {
+                if (i < text.length) {
+                    element.textContent += text.charAt(i);
+                    i++;
+                    setTimeout(type, speed);
+                }
+            }
+            type();
+        }
+
+        /* ===================================================
+            7. Fireworks Engine
+        =================================================== */
+        const canvas = document.getElementById('fireworksCanvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function triggerFireworks() {
+            const duration = 2.5 * 1000;
+            const animationEnd = Date.now() + duration;
+
+            const interval = setInterval(() => {
+                const timeLeft = animationEnd - Date.now();
+                if (timeLeft <= 0) {
+                    return clearInterval(interval);
+                }
+                
+                const x = Math.random() * canvas.width;
+                const y = Math.random() * (canvas.height * 0.6);
+                createExplosion(x, y);
+            }, 250);
+        }
+
+        function createExplosion(x, y) {
+            const particleCount = 40;
+            const colors = ['#ff477e', '#ff7096', '#ffb6c1', '#ffffff', '#ffd700'];
+
+            for (let i = 0; i < particleCount; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * 5 + 2;
+                particles.push({
+                    x: x,
+                    y: y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    alpha: 1,
+                    decay: Math.random() * 0.02 + 0.015,
+                    size: Math.random() * 3 + 2
+                });
+            }
+        }
+
+        function renderFireworks() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.05;
+                p.alpha -= p.decay;
+
+                if (p.alpha <= 0) {
+                    particles.splice(i, 1);
+                } else {
+                    ctx.save();
+                    ctx.globalAlpha = p.alpha;
+                    ctx.fillStyle = p.color;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                }
+            }
+            requestAnimationFrame(renderFireworks);
+        }
+        renderFireworks();
+    </script>
+</body>
+</html>
